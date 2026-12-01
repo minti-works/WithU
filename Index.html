@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="theme-color" content="#ead0a9">
+<title>WithU — Study · Relax · Grow</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brandcup">☕</span>
+    <div>
+      <div class="brandname">WithU</div>
+      <small>Study · Relax · Grow ♡</small>
+    </div>
+  </div>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="cafe">🏠 <span>My Café</span></button>
+    <button class="tab" data-tab="companions">👥 <span>Companions</span></button>
+    <button class="tab" data-tab="music">♫ <span>Music</span></button>
+    <button class="tab" data-tab="bookshelf">📖 <span>Bookshelf</span></button>
+  </nav>
+
+  <div class="top-actions">
+    <div class="coins">
+      🪙 <strong id="coinCount">0</strong>
+      <button id="coinAdd" title="Demo: add coins">＋</button>
+    </div>
+    <button class="roundbtn" id="settingsBtn" title="Settings">⚙</button>
+  </div>
+</header>
+
+<main class="game-shell">
+
+  <!-- CAFE ENVIRONMENT -->
+  <section class="scene" id="scene">
+    <div class="back-window"></div>
+
+    <div class="wall-sign">
+      Everything<br>Café ♡<br><span>☕</span>
+    </div>
+
+    <div class="welcome">Welcome ♡</div>
+
+    <div class="counter">
+      <div class="counter-shelf">☕　🫖　🍯　🪴　☕</div>
+      <div class="counterfront"></div>
+    </div>
+
+    <div class="barista">
+      <div class="barista-head">◕ᴗ◕</div>
+      <div class="barista-body">▣</div>
+      <small>BARISTA</small>
+    </div>
+
+    <div class="plants plant-a">🪴</div>
+    <div class="plants plant-b">🌿</div>
+    <div class="plants plant-c">🪴</div>
+    <div class="cat">🐈</div>
+
+    <div class="bookshelf">
+      <div>📚</div>
+      <div>📚</div>
+      <div>📚</div>
+      <div>📚</div>
+    </div>
+
+    <div class="scene-table table-main">
+      <div class="tabletop">
+        <span class="laptop">▰</span>
+        <span class="notes">▤</span>
+        <span class="food-on-table" id="tableFood"></span>
+        <span class="drink-on-table" id="tableDrink"></span>
+      </div>
+      <div class="tablelegs"></div>
+    </div>
+
+    <div class="scene-table table-side">
+      <div class="tabletop"><span>🪴</span></div>
+      <div class="tablelegs"></div>
+    </div>
+
+    <!-- PLAYER AND COMPANION -->
+    <div class="avatar-group">
+      <div class="avatar player" id="playerAvatar">
+        <div class="avatar-head">◕ᴗ◕</div>
+        <div class="avatar-hair">▰</div>
+        <div class="avatar-body">♡</div>
+        <label>You</label>
+      </div>
+
+      <div class="avatar companion" id="sceneCompanion">
+        <div class="avatar-head">◕ᴗ◕</div>
+        <div class="avatar-hair">▰</div>
+        <div class="avatar-body">♡</div>
+        <label id="sceneCompanionName">Olivia</label>
+      </div>
+    </div>
+
+    <div class="floor-welcome">WithU ♡</div>
+
+    <div class="walk-controls">
+      <button id="waveBtn">👋 Wave</button>
+      <button id="sitBtn">🪑 Sit / Stand</button>
+    </div>
+  </section>
+
+  <!-- COMPANION PANEL -->
+  <aside class="panel companion-panel">
+    <div class="panel-heading">
+      Companions ♡
+      <button class="iconbtn" id="manageCompanions">✎</button>
+    </div>
+
+    <div class="featured-companion">
+      <div class="portrait" id="featuredPortrait">👧</div>
+
+      <div class="companion-info">
+        <h3 id="featuredName">Olivia</h3>
+        <p id="featuredDesc">Kind, artistic and always here for you ♡</p>
+        <div class="chips" id="featuredChips">
+          <span>Art</span>
+          <span>Books</span>
+          <span>Cats</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="mini-roster" id="roster"></div>
+
+    <button class="switchbtn" id="switchCompanion">
+      ⇄　Switch Character
+    </button>
+  </aside>
+
+  <!-- STUDY TIMERS -->
+  <aside class="panel timer-panel">
+    <div class="panel-heading">
+      Study Timer ♡
+      <button class="iconbtn" id="timerHelp" title="Timer help">?</button>
+    </div>
+
+    <div class="timer-group">
+      <div class="timer-title">
+        ☕ Cloud Latte <small>(25 · 5 min)</small>
+      </div>
+      <div class="slots" id="cloudSlots"></div>
+    </div>
+
+    <div class="timer-group">
+      <div class="timer-title">
+        🍫 Velvet Mocha <small>(50 · 10 min)</small>
+      </div>
+      <div class="slots" id="velvetSlots"></div>
+    </div>
+
+    <div class="active-timer" id="activeTimer">
+      <div class="timer-state">Choose a timer slot to begin</div>
+      <div class="countdown">25:00</div>
+
+      <div class="timer-buttons">
+        <button id="startPause">Start</button>
+        <button id="resetTimer">Reset</button>
+      </div>
+
+      <div class="timer-progress">
+        <span id="timerProgress"></span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MUSIC -->
+  <aside class="panel music-panel">
+    <div class="panel-heading">
+      Music ♫
+      <button class="iconbtn" id="musicHide">×</button>
+    </div>
+
+    <div class="music-tabs">
+      <button class="active" data-music="youtube">YouTube</button>
+      <button data-music="spotify">Spotify</button>
+      <button data-music="custom">My Playlist</button>
+    </div>
+
+    <div class="music-player">
+      <div class="music-cover">
+        🌅
+        <small>WITHU</small>
+      </div>
+
+      <div class="music-meta">
+        <strong id="musicTitle">Add a playlist</strong>
+        <small id="musicSub">Paste a YouTube or Spotify link below</small>
+      </div>
+
+      <div class="music-controls">
+        ♫　
+        <input type="range" min="0" max="100" value="60" aria-label="Volume">
+      </div>
+    </div>
+
+    <div class="playlist-input">
+      <input id="playlistUrl" placeholder="Paste playlist / video link">
+      <button id="loadPlaylist">Load</button>
+    </div>
+
+    <div class="embed-wrap" id="musicEmbed"></div>
+  </aside>
+
+  <!-- FOOD AND DRINKS -->
+  <section class="panel menu-panel">
+    <div class="menu-tabs">
+      <button class="active" data-menu="food">Food</button>
+      <button data-menu="drinks">Drinks</button>
+    </div>
+
+    <div class="carousel-row">
+      <button class="arrow" id="menuPrev">‹</button>
+      <div class="menu-items" id="menuItems"></div>
+      <button class="arrow" id="menuNext">›</button>
+    </div>
+
+    <div class="selected-caption" id="menuCaption">
+      Choose something for your table ♡
+    </div>
+  </section>
+
+  <!-- STUDY PROGRESS -->
+  <aside class="panel progress-panel">
+    <div class="panel-heading">Study Progress ♡</div>
+
+    <div class="progressbar">
+      <span id="progressFill"></span>
+    </div>
+
+    <div class="progress-text">
+      <strong id="progressLabel">0 / 4</strong>
+      <span>Keep going! You'll get 5 coins! ✨</span>
+    </div>
+  </aside>
+
+</main>
+
+<!-- POP-UP OVERLAYS -->
+<div class="tab-overlay" id="tabOverlay">
+  <div class="panel overlay-panel">
+    <button class="close-overlay" id="closeOverlay">×</button>
+    <div id="overlayContent"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js">
